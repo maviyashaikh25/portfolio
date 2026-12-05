@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Code2, Mail } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -7,7 +7,6 @@ import { ScrambleText } from '../components/ui/ScrambleText';
 
 export const Hero: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [imageSrc, setImageSrc] = useState<string>(`${import.meta.env.BASE_URL}maviya_cutout.png`);
 
   // Track scroll position of the Hero section for scroll-driven animations
   const { scrollYProgress } = useScroll({
@@ -19,8 +18,6 @@ export const Hero: React.FC = () => {
   const xLeft = useTransform(scrollYProgress, [0, 1], ['0%', '-45%']);
   const xRight = useTransform(scrollYProgress, [0, 1], ['0%', '45%']);
 
-  // Subtle scale & opacity transform as user scrolls
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
 
   return (
@@ -40,45 +37,26 @@ export const Hero: React.FC = () => {
         </motion.p>
       </div>
 
-      {/* Giant Split Full Name Behind Portrait */}
+      {/* Large Split Name */}
       <div className="absolute top-[42%] md:top-[44%] -translate-y-1/2 left-0 right-0 z-10 flex items-center justify-center w-full overflow-hidden pointer-events-none">
         <motion.div
           style={{ opacity: textOpacity }}
-          className="w-full max-w-[90rem] px-6 md:px-12 flex items-center justify-between"
+          className="w-full max-w-[90rem] px-6 md:px-12 flex items-center justify-center gap-3 md:gap-8"
         >
-          {/* Left Word: MAVIYA in vibrant orange-red */}
           <motion.span
             style={{ x: xLeft }}
-            className="text-[#FF3B1D] font-editorial font-extrabold uppercase text-[clamp(2.0rem,5.4vw,7.0rem)] leading-none tracking-tight whitespace-nowrap pr-4 md:pr-8 shrink-0"
+            className="text-[#FF3B1D] font-editorial font-extrabold uppercase text-[clamp(1.5rem,5.4vw,7.0rem)] leading-none tracking-tight whitespace-nowrap shrink-0"
           >
             MAVIYA
           </motion.span>
-
-          {/* Right Word: SHAIKH in dark black (All 6 letters 100% visible) */}
           <motion.span
             style={{ x: xRight }}
-            className="text-[#111111] font-editorial font-extrabold uppercase text-[clamp(2.0rem,5.4vw,7.0rem)] leading-none tracking-tight whitespace-nowrap pl-12 md:pl-24 shrink-0"
+            className="text-[#111111] font-editorial font-extrabold uppercase text-[clamp(1.5rem,5.4vw,7.0rem)] leading-none tracking-tight whitespace-nowrap shrink-0"
           >
             SHAIKH
           </motion.span>
         </motion.div>
       </div>
-
-      {/* Central Portrait Cutout Image - Shifted further left to left-[42%] so portrait sits right near the end of MAVIYA */}
-      <motion.div
-        style={{ scale: portraitScale }}
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.2 }}
-        className="absolute bottom-0 left-[42%] transform -translate-x-1/2 z-20 h-[82vh] max-h-[760px] flex items-end justify-center pointer-events-none"
-      >
-        <img
-          src={imageSrc}
-          onError={() => setImageSrc(`${import.meta.env.BASE_URL}maviya_portrait.png`)}
-          alt="Maviya Shaikh"
-          className="h-full object-contain object-bottom filter contrast-[1.03] brightness-[1.01]"
-        />
-      </motion.div>
 
       {/* Hero Bottom Overlay Content */}
       <div className="relative z-30 w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-end justify-between pointer-events-auto pb-6 gap-6">
